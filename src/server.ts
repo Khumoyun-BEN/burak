@@ -3,14 +3,16 @@
 
 // Design pattern: Middleware, Decotar
 
-console.log("EXUCUTED");
 
-import moment from "moment";
+import dotenv from "dotenv"
+dotenv.config();
 
-const CurrentTime = moment().format("YYYY MM DD / HH : mm ");
-console.log(CurrentTime);
+console.log("PORT:", process.env.PORT);
+
+console.log("MONGO_URL :", process.env.MONGO_URL);
 
 
-const person: string = "BEN";
-const count : number = 90;
+
+
+
 
