@@ -1,3 +1,50 @@
+/* 
+TASK M: 
+
+Shunday function yozing, 
+u raqamlardan tashkil topgan array qabul qilsin 
+va array ichidagi har bir raqam uchun raqamni ozi 
+va hamda osha raqamni kvadratidan tashkil topgan object hosil qilib, 
+hosil bolgan objectlarni array ichida qaytarsin.
+
+MASALAN: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, {number: 2, square: 4}, {number: 3, square: 9}];
+
+*/
+
+/*
+    FIKRlavosek kotni bir joyga qoyib
+    1- obyekt qanday tuzilishga egani blishini belgilab
+    2- funksiyani tuzib
+    3- bitta bosh massiv yaratamizda, ichini sikls bilan toldirish uchun
+    4- ketdi sikl har bir indexni ichiga kirib chiqadi
+    5- har sikl aylanganda bosh massivga bittadan qoshib ketsa push() -bilan
+    6- psha push ichiga {. .} kiritgan qiymatini obyektga aylantirib returnda qaytarib berishi kerak
+
+    */
+
+type Square = { 
+
+    number: number; 
+    square: number 
+
+};
+
+function getSquareNumbers(raqamlar: number[]): Square[] {
+  let natija: Square[] = [];
+
+  for (let i = 0; i < raqamlar.length; i++) {
+    let raqam = raqamlar[i];
+    natija.push({ number: raqam, square: raqam * raqam });
+  }
+
+  return natija;
+}
+
+console.log(getSquareNumbers([1, 2, 3, 4, 5]));
+
+
+
+
 /* TASK L:
 Shunday function yozing, u string qabul qilsin va string ichidagi
 hamma so'zlarni chappasiga yozib, so'zlar ketma-ketligini buzmasdan
@@ -18,7 +65,7 @@ MASALAN: reverseSentence("we like coding!") return "ew ekil gnidoc";
 */
 
 // Yechim
-
+/*
 function reverseSentence(gap : string) {
   let sozlar : string[] = gap.split(" ");              
   let natija : string[]= [];
@@ -38,4 +85,4 @@ function reverseSentence(gap : string) {
 
 console.log(reverseSentence("iomsI aka imzispayamahcrahc ): "));
 console.log(reverseSentence("bobur rubob ana amma"));
-console.log(reverseSentence("rattaum agbatkam idrob"));  
+console.log(reverseSentence("rattaum agbatkam idrob"));  */
