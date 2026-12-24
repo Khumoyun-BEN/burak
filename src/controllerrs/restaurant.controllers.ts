@@ -1,5 +1,6 @@
 import {Request, Response} from "express"; // router papkasidan olyapman
 import {T} from "../libs/types/common";
+import MemberService  from "../models/Member.service";
 
 const restaurantController: T = {};
 // member controller objectini yaratdik endi ichida bir qator methodlarni qurishga navbat
