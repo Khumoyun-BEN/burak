@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
 import router from "./router";  // router faylidan export qilib bu yerga import qildik
-import memberController from "./controllerrs/momber.controllers";
+import routerAdmin from "./routerAdmin";
 
 /** 1-ENTRANCE **/
 const app = express();
@@ -16,6 +16,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 /** 4-ROUTERS **/
+app.use("/admin", routerAdmin) // ssr - ejs yani adminka
 app.use("/", router); // kelayotgan zaproslarni routerga yuborishini korsatdik middleware dizayn pattern ishlatilgan
 
 export default app;

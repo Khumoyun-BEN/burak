@@ -5,6 +5,8 @@ const memberController: T = {};
 // member controller objectini yaratdik endi ichida bir qator methodlarni qurishga navbat
 // router papkasidan import qilib olamiz barcha mantiqlarni res respond larni
 
+/*
+REACT uchun shu sabab yaratdik darsda ammo ochirib tashladik
 memberController.goHome = (req : Request, res: Response) => {
    try {
     res.send("Home Page");
@@ -30,5 +32,6 @@ memberController.getSignup = (req : Request, res: Response) => {
    }
     
 }
+   */
 
 export default memberController;
