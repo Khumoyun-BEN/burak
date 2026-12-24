@@ -1,3 +1,45 @@
+/*
+TASK N:
+
+Shunday function yozing,
+ u string qabul qilsin 
+ va string palindrom yani togri oqilganda ham,
+  orqasidan oqilganda ham bir hil oqiladigan soz ekanligini aniqlab 
+  boolean qiymat qaytarsin.
+
+MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false;
+*/
+
+/*
+  Kotni bir joyg qoyib algoritmini tuzsak
+  1-funksiya tuzamiz type boolin bolishi va string parametrli bolsin
+  2- sozlarni harfga ajratib bitta ozgaruvchiga tenglasak
+  3- osha ozgaruvchini massivini teskari reverse qilsak
+  4- yangi ozgaruvchiga tenglab qayta birlashtiramiz
+  5- osha birlashgan holati asl parametrga teng bolishiga qarab ture qaytarsin
+*/
+// yechim : 
+
+function palindromCheck(soz: string): boolean {
+  let harflar = soz.split("");      
+  harflar.reverse();               
+  let teskari = harflar.join("");  
+      
+  if (soz === teskari) {
+    return true;
+  } else {
+    return false;
+  }
+
+
+}
+
+console.log(palindromCheck("dad"));  // true
+console.log(palindromCheck("son"));  // false
+console.log(palindromCheck("amma"));
+console.log(palindromCheck("mamma"));
+console.log(palindromCheck("bobur"));
+
 /* 
 TASK M: 
 
@@ -22,6 +64,7 @@ MASALAN: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, {number: 2,
 
     */
 
+    /*
 type Square = { 
 
     number: number; 
@@ -42,7 +85,7 @@ function getSquareNumbers(raqamlar: number[]): Square[] {
 
 console.log(getSquareNumbers([1, 2, 3, 4, 5]));
 
-
+*/
 
 
 /* TASK L:
