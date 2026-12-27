@@ -1,5 +1,6 @@
 import mongoose,{Schema} from "mongoose";
 import { MemberStatus, MemberType } from "../libs/enums/member.enum";
+import { Member } from "../libs/types/member";
 
 const memberSchema = new Schema ({
     memberType: {
@@ -57,4 +58,5 @@ const memberSchema = new Schema ({
  
 ); // updatedAt createdAT yani database qachon update hamda create qilinganini avtomatik qoyib beradi
 
-export default mongoose.model('Member', memberSchema);
+export default mongoose.model<Member>('Member', memberSchema); 
+// mendagi mongoose Martin akaniki bilan farq qildi versiyasi, shu samam export kodi farqli
