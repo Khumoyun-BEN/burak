@@ -1,4 +1,41 @@
 /*
+TASK O:
+
+Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
+Va array ichidagi sonlar yig'indisini hisoblab chiqgan javobni qaytarsin
+
+MASALAN: calculateSumOfNumbers([10, "10", {son: 10}, true, 35]); return 45
+
+Yuqoridagi misolda array tarkibida faqatgina ikkita yagona son mavjud bular 10 hamda 35
+Qolganlari nested bo'lib yoki type'lari number emas.
+*/
+
+/*
+  demak kotni bir joyga qoyib oylansal
+  1- funksiya tuzishim kere
+  2- ixarxil qiymat qabul qilsin deyilgan demak any boladi
+  3- lekin sonlar yigindisi deyilyapti demak funksiya ozi number typeda
+  4- deme avval itemlarni array ichidan bitta bitta aylantirib
+  5- number typelari bolsa oshalarni dastlabki qiymatga qoshib borishi kere
+
+*/
+
+// yechim:
+
+function calculateSumOfNumbers(array: any[]): number {
+  let sum = 0;
+  for (const item of array) {
+    if (typeof item === "number") {
+      sum = sum + item;
+    }
+  }
+  return sum;
+}
+
+console.log(calculateSumOfNumbers([16, 100, "10", { son: 10 }, true, 30, "140"])); // 146 chqiishi kere
+
+
+/*
 TASK N:
 
 Shunday function yozing,
@@ -19,7 +56,7 @@ MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false;
   5- osha birlashgan holati asl parametrga teng bolishiga qarab ture qaytarsin
 */
 // yechim : 
-
+/*
 function palindromCheck(soz: string): boolean {
   let harflar = soz.split("");      
   harflar.reverse();               
@@ -39,7 +76,7 @@ console.log(palindromCheck("son"));  // false
 console.log(palindromCheck("amma"));
 console.log(palindromCheck("mamma"));
 console.log(palindromCheck("bobur"));
-
+*/
 /* 
 TASK M: 
 
