@@ -1,4 +1,28 @@
 /*
+TASK P:
+
+Parametr sifatida yagona object qabul qiladigan function yozing.
+Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
+
+MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
+*/
+/*
+  1- funsksiya tuzaman
+  2-yagona object qabul qilsin 
+  3-nested array sifatida convert qiladikan type ni ishlataman yoki interface object.intries
+  4- natija ham array demak array ichida array chiqishi kere
+*/
+// yechim
+
+type juftlik = [string, any];
+
+function objectToArray(obj: object): juftlik[] {
+  return Object.entries(obj);
+}
+
+console.log(objectToArray({ a: 10, b: 20 })); 
+
+/*
 TASK O:
 
 Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
@@ -21,7 +45,7 @@ Qolganlari nested bo'lib yoki type'lari number emas.
 */
 
 // yechim:
-
+/*
 function calculateSumOfNumbers(array: any[]): number {
   let sum = 0;
   for (const item of array) {
@@ -34,7 +58,7 @@ function calculateSumOfNumbers(array: any[]): number {
 
 console.log(calculateSumOfNumbers([16, 100, "10", { son: 10 }, true, 30, "140"])); // 146 chqiishi kere
 
-
+*/
 /*
 TASK N:
 
