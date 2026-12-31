@@ -1,37 +1,40 @@
-import {Request, Response} from "express"; // router papkasidan olyapman
-import {T} from "../libs/types/common";
+import { Request, Response } from "express";
+import { T } from "../libs/types/common";
+import MemberService from "../models/Member.service";
+import { LoginInput, Member, MemberInput } from "../libs/types/member";
+import Errors from "../libs/Errors";
+
+const memberService = new MemberService();
 
 const memberController: T = {};
-// member controller objectini yaratdik endi ichida bir qator methodlarni qurishga navbat
-// router papkasidan import qilib olamiz barcha mantiqlarni res respond larni
+memberController.signup = async (req: Request, res: Response) => {
+  try {
+    console.log("signup");
+    const input: MemberInput = req.body,
+      result: Member = await memberService.signup(input);
+    // TODO: TOKENS AUTHENTICATION uhcun
 
-/*
-REACT uchun shu sabab yaratdik darsda ammo ochirib tashladik
-memberController.goHome = (req : Request, res: Response) => {
-   try {
-    res.send("Home Page");
-   } catch (err) {
-    console.log("Error, goHome", err)
-   }
-    
-}
+    res.json({ member: result });
+  } catch (err) {
+    console.log("Error, signup:", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
 
-memberController.getLogin = (req : Request, res: Response) => {
-   try {
-    res.send("Login Page");
-   } catch (err) {
-    console.log("Error, goLogin", err)
-   }
-    
-}
-memberController.getSignup = (req : Request, res: Response) => {
-   try {
-    res.send("Signup page");
-   } catch (err) {
-    console.log("Error, goSignup", err)
-   }
-    
-}
-   */
+memberController.login = async (req: Request, res: Response) => {
+  try {
+    console.log("login");
+    const input: LoginInput = req.body,
+      result = await memberService.login(input);
+    // TODO: TOKENS AUTHENTICATION
+
+    res.json({ member: result });
+  } catch (err) {
+    console.log("Error, login:", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
 
 export default memberController;

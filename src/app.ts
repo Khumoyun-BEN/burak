@@ -19,7 +19,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 /** 4-ROUTERS **/
-app.use("/admin", routerAdmin) // ssr - ejs yani adminka
-app.use("/", router); // kelayotgan zaproslarni routerga yuborishini korsatdik middleware dizayn pattern ishlatilgan
+app.use("/admin", routerAdmin); // SSR
+app.use("/", router); // SPA - kelayotgan zaproslarni routerga yuborishini korsatdik middleware dizayn pattern ishlatilgan
 
 export default app;
