@@ -1,4 +1,4 @@
-/* Sahifa foni: qorong'i, neon nurlar va to'r */
+/* tayyor css vaqtinchalik */
 body {
   min-height: 100vh;
   display: flex;
@@ -22,7 +22,7 @@ body::before {
   animation: grid-move 6s linear infinite;
 }
 
-/* Matnli sahifalar: login, signup */
+/* login va signup qismi */
 body > div {
   position: relative;
   padding: 50px 80px;
@@ -37,7 +37,7 @@ body > div {
   animation: neon-glow 3s ease-in-out infinite alternate;
 }
 
-/* Home sahifasidagi card */
+/* Home sahifasidagi card uchun tayyor  */
 body > .card {
   padding: 0;
   overflow: hidden;
@@ -61,7 +61,7 @@ body > .card:hover {
   text-shadow: 0 0 10px #00f0ff;
 }
 
-/* Neon tugma */
+/* Neon ga oxshash buttom uchun */
 .card .btn-primary {
   border: none;
   border-radius: 30px;
@@ -77,7 +77,7 @@ body > .card:hover {
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.9);
 }
 
-/* Harakatlar */
+/* harakat uchun qism  */
 @keyframes neon-glow {
   from {
     border-color: #00f0ff;
@@ -96,4 +96,21 @@ body > .card:hover {
   to {
     transform: translateY(50px);
   }
+}
+
+/* Ismoil akaga  */
+body:has(> .card) {
+  flex-direction: column;
+}
+
+body:has(> .card)::after {
+  content: "Ismoil aka Juma muborak";
+  order: -1;
+  margin: 24px;
+  font-size: 7vw;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 0 10px #00f0ff, 0 0 40px #ff00c8;
 }
