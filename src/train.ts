@@ -1,4 +1,44 @@
 /*
+TASK Q:
+
+Shunday function yozing, u 2 ta parametrga ega bo'lib
+birinchisi object, ikkinchisi string bo'lsin.
+Agar qabul qilinayotgan ikkinchi string, objectning
+biror bir propertysiga mos kelsa, 'true', aks holda mos kelmasa 'false' qaytarsin.
+
+MASALAN: hasProperty({ name: "BMW", model: "M3" }, "model"); return true;
+Ushbu misolda, 'model' string, objectning propertysiga mos kelganligi uchun 'true' natijani qaytarmoqda
+*/
+
+
+/*
+  fikrlab oseeeekkkkkkk
+  1 - funksiya tuzib ikkita parametr qabul qisin
+  2- obejctni birror bir propertisi demak object.keys ni ishlatsam
+  3- demak agar 1 === 2 ga
+*/
+// yechim 
+
+function hasProperty(obj: object, soz: string): boolean {
+  const nomlar = Object.keys(obj);
+
+  for (const nom of nomlar) {
+    if (nom === soz) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+console.log(hasProperty({ name: "BMW", model: "M3" }, "model")); 
+console.log(hasProperty({ name: "Ali", age: 25 }, "age"));          
+console.log(hasProperty({ name: "Vali", age: 25 }, "phone"));        
+console.log(hasProperty({ name: "Ali", age: 25 }, "Ali"));          
+console.log(hasProperty({ name: "Qori", age: 25 }, "Name"));        
+console.log(hasProperty({ title: "Lavash", price: 0 }, "price"));   // 0 ham property xd
+
+/*
   Traditional FD   =>  SSR  =>  EJS
   Modern FD        =>  SPA   =>  REACT
 */
@@ -18,7 +58,7 @@ MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
   4- natija ham array demak array ichida array chiqishi kere
 */
 // yechim
-
+/*
 type juftlik = [string, any];
 
 function objectToArray(obj: object): juftlik[] {
@@ -26,7 +66,7 @@ function objectToArray(obj: object): juftlik[] {
 }
 
 console.log(objectToArray({ a: 10, b: 20 })); 
-
+*/
 /*
 TASK O:
 
